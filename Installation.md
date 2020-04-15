@@ -17,7 +17,7 @@ Visit https://www.twilio.com/try-twilio, Register an account. Top up the balance
 Edit the app.py with the Twilio API, Twilio number and your mobile number.
 
 ### Configure registration to allow the creation of your admin user.
-Edit app.py and set USER_ENABLE_REGISTER = False to USER_ENABLE_REGISTER = True
+Edit app.py and set ```USER_ENABLE_REGISTER = False``` to ```USER_ENABLE_REGISTER = True```
 
 ### Setup the database
 Setup the database by running python3 createreportsdb.py.
