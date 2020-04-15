@@ -53,19 +53,19 @@ Download a binary from https://github.com/caddyserver/caddy/releases
 sudo mv caddy /usr/bin/
 
 ### Copy over this Caddyfile and change the parts that say "your domain and youremail" to your details..
-'''
+```
 yourdomain.com {
     root * /var/www/COVID-19-Emergency-Response-Hub
     tls youremail@domain.com
     reverse_proxy localhost:5000
 }
-'''
+```
 ### adapt Caddyfile
-''' caddy adapt '''
+```caddy adapt```
 ### run gunicorn
-gunicorn --bind 0.0.0.0:5000 wscgi:app --daemon
+```gunicorn --bind 0.0.0.0:5000 wscgi:app --daemon```
 ### run caddy
-caddy run
+```caddy run```
 
 **Congratulations you have successfully configured and installed the software!**
 
