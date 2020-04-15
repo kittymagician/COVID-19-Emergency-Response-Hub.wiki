@@ -1,7 +1,7 @@
-### create the folder
+### Create The Folder
 ``` mkdir /var/www ```
 
-### change into working directory.
+### Change Into Working Directory.
 ```cd /var/www```
 
 ### Git Clone The Repo.
@@ -67,10 +67,13 @@ yourdomain.com {
 }
 ```
 ### adapt Caddyfile
+As Caddy now requires JSON configuration we will use the adapt command to take the Caddyfile in and process it with JSON for Caddy to read.
 ```caddy adapt```
 ### run gunicorn
+We will now kick off gunicorn.
 ```gunicorn --bind 0.0.0.0:5000 wscgi:app --daemon```
 ### run caddy
+Finally! we will run caddy as a transparent proxy and have tls enabled.
 ```caddy run```
 
 **Congratulations you have successfully configured and installed the software!**
