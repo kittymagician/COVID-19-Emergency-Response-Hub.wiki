@@ -2,7 +2,7 @@
 ``` mkdir /var/www ```
 
 ### change into working directory.
-cd /var/www
+```cd /var/www```
 
 ### Git Clone The Repo.
 git clone the repository: git clone https://github.com/kittymagician/COVID-19-Emergency-Response-Hub.git
