@@ -1,3 +1,6 @@
+This guide runs you though a more detailed installation that includes prepping the application for production. Flask should never be run on it's default dev web server in production. For WSGI Gunicorn will be used and to proxy the connection and to provide tls/https Caddy v2. will be used.
+
+
 ### Create The Folder
 ``` mkdir /var/www ```
 
@@ -34,16 +37,16 @@ Setup the database by running python3 createreportsdb.py.
 ### Register your username.
 visit serverip:5000/user/register and register your username.
 
-### Kill your application.
+### Kill Your Application.
 Cntrl + C to terminate the flask application.
 
-### Configure registration to allow the creation of your admin user.
+### Configure Registration To Allow The Creation Of Your Admin User.
 **IMPORTANT!** Edit app.py from ```USER_ENABLE_REGISTER = True``` to set ```USER_ENABLE_REGISTER = False```
 
-### Remove the port.
+### Remove The Port.
 In app.py **replace** ```app.run(host='0.0.0.0', port=5000, debug=False)``` **with** ```app.run(host='0.0.0.0', debug=False)```
 
-### create wscgi.py in the same folder as app.py.
+### Create wscgi.py In The Same Folder As app.py.
 create the file. include the following code.
 ```python
 from app import app
@@ -51,7 +54,7 @@ from app import app
 if __name__ == "__main__":
         app.run()
 ```
-### Install gunicorn
+### Install Gunicorn
 ```pip3 install gunicorn```
 
 ### Install Caddy
@@ -66,13 +69,13 @@ yourdomain.com {
     reverse_proxy localhost:5000
 }
 ```
-### adapt Caddyfile
+### Adapt Caddyfile
 As Caddy now requires JSON configuration we will use the adapt command to take the Caddyfile in and process it with JSON for Caddy to read.
 ```caddy adapt```
-### run gunicorn
+### Run gunicorn
 We will now kick off gunicorn.
 ```gunicorn --bind 0.0.0.0:5000 wscgi:app --daemon```
-### run caddy
+### Run caddy
 Finally! we will run caddy as a transparent proxy and have tls enabled.
 ```caddy run```
 
