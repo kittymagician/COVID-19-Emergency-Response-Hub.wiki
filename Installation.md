@@ -32,7 +32,7 @@ visit serverip:5000/user/register and register your username.
 Cntrl + C to terminate the flask application.
 
 ### Configure registration to allow the creation of your admin user.
-**IMPORTANT!** Edit app.py from USER_ENABLE_REGISTER = True to set USER_ENABLE_REGISTER = False
+**IMPORTANT!** Edit app.py from ```USER_ENABLE_REGISTER = True``` to set ```USER_ENABLE_REGISTER = False```
 
 ### Remove the port.
 In app.py **replace** ```app.run(host='0.0.0.0', port=5000, debug=False)``` **with** ```app.run(host='0.0.0.0', debug=False)```
