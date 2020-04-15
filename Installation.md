@@ -26,7 +26,7 @@ Setup the database by running python3 createreportsdb.py.
 python3 app.py
 
 ### Register your username.
-visit <server ip/>:5000/user/register and register your username.
+visit serverip:5000/user/register and register your username.
 
 ### Kill your application.
 Cntrl + C to terminate the flask application.
