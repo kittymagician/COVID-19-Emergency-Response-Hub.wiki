@@ -1,5 +1,3 @@
 Welcome to the COVID-19-Emergency-Response-Hub wiki.
 
-QuickStart
-
-Full Installation (with Caddy)
+[Full Installation (with Caddy)](https://github.com/kittymagician/COVID-19-Emergency-Response-Hub/wiki/Installation)
