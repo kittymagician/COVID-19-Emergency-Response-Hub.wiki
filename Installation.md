@@ -15,6 +15,12 @@ Visit https://www.twilio.com/try-twilio, Register an account. Top up the balance
 
 ### Configure app.py with Twilio and user settings.
 Edit the app.py with the Twilio API, Twilio number and your mobile number.
+```
+account_sid = "Twilio SID goes here" # Twilio SID
+auth_token  = "Twilio Auth Token goes here" #Twilio Auth Token
+responder_number = "Volenteer Phone Number goes here." # The number you want requests to forward to.
+twilio_number = "Twilio Registered Number goes here." # The twilio SMS number you registered previously.
+```
 
 ### Configure registration to allow the creation of your admin user.
 Edit app.py and set ```USER_ENABLE_REGISTER = False``` to ```USER_ENABLE_REGISTER = True```
@@ -23,7 +29,7 @@ Edit app.py and set ```USER_ENABLE_REGISTER = False``` to ```USER_ENABLE_REGISTE
 Setup the database by running python3 createreportsdb.py.
 
 ### Run the app.py flask app.
-python3 app.py
+```python3 app.py```
 
 ### Register your username.
 visit serverip:5000/user/register and register your username.
@@ -46,11 +52,11 @@ if __name__ == "__main__":
         app.run()
 ```
 ### Install gunicorn
-pip3 install gunicorn
+```pip3 install gunicorn```
 
 ### Install Caddy
 Download a binary from https://github.com/caddyserver/caddy/releases
-sudo mv caddy /usr/bin/
+```sudo mv caddy /usr/bin/```
 
 ### Copy over this Caddyfile and change the parts that say "your domain and youremail" to your details..
 ```
