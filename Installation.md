@@ -1,5 +1,5 @@
 ### create the folder
-``` mkdir /var/www
+``` mkdir /var/www ```
 
 ### change into working directory.
 cd /var/www
