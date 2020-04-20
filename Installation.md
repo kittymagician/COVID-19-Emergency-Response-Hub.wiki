@@ -11,7 +11,7 @@ This guide runs you though a more detailed installation that includes prepping t
 git clone the repository: git clone https://github.com/kittymagician/COVID-19-Emergency-Response-Hub.git
 
 ### Install Dependencies on your server.
-```pip3 install flask, flask-user, flask-wtf, twilio```
+```pip3 -r requirements.txt```
 
 ### Sign Up For A Twilio Account
 Visit https://www.twilio.com/try-twilio, Register an account. Top up the balance and purchase an sms compatible number. You will want to set the mobile phone's sms webhook to your server's hostname. for example domain.com/sms.
