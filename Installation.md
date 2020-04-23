@@ -8,7 +8,7 @@ This guide runs you though a more detailed installation that includes prepping t
 ```cd /var/www```
 
 ### Git Clone The Repo.
-git clone the repository: git clone https://github.com/kittymagician/COVID-19-Emergency-Response-Hub.git
+git clone the repository: ```git clone https://github.com/kittymagician/COVID-19-Emergency-Response-Hub.git```
 
 ### Install Dependencies on your server.
 ```pip3 -r requirements.txt```
