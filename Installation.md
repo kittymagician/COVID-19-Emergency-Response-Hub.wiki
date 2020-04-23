@@ -51,14 +51,20 @@ In app.py **replace** ```app.run(host='0.0.0.0', port=5000, debug=False)``` **wi
 
 ### Install Caddy
 Download a binary from https://github.com/caddyserver/caddy/releases
-```sudo mv caddy /usr/bin/```
 
-### Modify Caddyfile provided and change the parts that say "your domain and youremail" to your details..
+Once downloaded untar the file and then move the Caddy binary to /usr/bin using the following command: ```sudo mv caddy /usr/bin/```
+
+### Modify Caddyfile provided and change the parts that say "domain.com and youremail@domain.com" to your details..
 ```
-yourdomain.com {
+domain.com {
     root * /var/www/COVID-19-Emergency-Response-Hub
     tls youremail@domain.com
     reverse_proxy localhost:5000
+    header {
+	X-Content-Type-Options nosnif
+	X-Frame-Options DENY
+	Referrer-Policy no-referrer-when-downgrade
+   }
 }
 ```
 ### Adapt Caddyfile
