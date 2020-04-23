@@ -46,14 +46,6 @@ Cntrl + C to terminate the flask application.
 ### Remove The Port.
 In app.py **replace** ```app.run(host='0.0.0.0', port=5000, debug=False)``` **with** ```app.run(host='0.0.0.0', debug=False)```
 
-### Create wscgi.py In The Same Folder As app.py.
-create the file. include the following code.
-```python
-from app import app
-
-if __name__ == "__main__":
-        app.run()
-```
 ### Install Gunicorn
 ```pip3 install gunicorn```
 
@@ -61,7 +53,7 @@ if __name__ == "__main__":
 Download a binary from https://github.com/caddyserver/caddy/releases
 ```sudo mv caddy /usr/bin/```
 
-### Copy over this Caddyfile and change the parts that say "your domain and youremail" to your details..
+### Modify Caddyfile provided and change the parts that say "your domain and youremail" to your details..
 ```
 yourdomain.com {
     root * /var/www/COVID-19-Emergency-Response-Hub
@@ -72,11 +64,13 @@ yourdomain.com {
 ### Adapt Caddyfile
 As Caddy now requires JSON configuration we will use the adapt command to take the Caddyfile in and process it with JSON for Caddy to read.
 ```caddy adapt```
+
 ### Run gunicorn
-We will now kick off gunicorn.
-```gunicorn --bind 0.0.0.0:5000 wscgi:app --daemon```
+We will now kick off gunicorn. In the working directory run the following command.
+```gunicorn --bind 0.0.0.0:5000 wsgi:app --daemon```
+
 ### Run caddy
-Finally! we will run caddy as a transparent proxy and have tls enabled.
+Finally! we will run caddy as a transparent proxy and have tls enabled. Run this command inside the working directory.
 ```caddy run```
 
 **Congratulations you have successfully configured and installed the software!**
