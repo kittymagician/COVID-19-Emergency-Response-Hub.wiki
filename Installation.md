@@ -7,8 +7,14 @@ This guide runs you though a more detailed installation that includes prepping t
 ### Change Into Working Directory.
 ```cd /var/www```
 
-### Git Clone The Repo.
+### Git Clone The Repo (Developer Build)
 git clone the repository: ```git clone https://github.com/kittymagician/COVID-19-Emergency-Response-Hub.git```
+
+### Download the release and unzip (Release/Stable Build) - recommended 
+For the stable release (recommended) download the current release  ```wget https://github.com/kittymagician/COVID-19-Emergency-Response-Hub/archive/v1.zip```
+
+Unzip using the following command 
+```unzip v1.zip```
 
 ### Install Dependencies on your server.
 ```pip3 -r requirements.txt```
